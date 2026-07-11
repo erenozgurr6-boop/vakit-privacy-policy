@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Safa: Ezan Vakti Destek</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --green: #123f35;
+      --green-soft: #e7f2ef;
+      --gold: #8a6200;
+      --line: #dfe4e1;
+      --paper: #fffef9;
+      --page: #f4f6f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    main {
+      width: min(820px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 42px clamp(20px, 5vw, 54px) 52px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(18, 63, 53, 0.08);
+    }
+    h1, h2 { color: var(--green); line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 42px); }
+    h2 { margin: 30px 0 8px; font-size: 22px; }
+    p, ol { margin: 10px 0; }
+    ol { padding-left: 24px; }
+    li + li { margin-top: 6px; }
+    a { color: #087e6a; text-underline-offset: 3px; }
+    .meta { color: #667085; font-weight: 650; }
+    .contact {
+      margin: 24px 0;
+      padding: 18px;
+      border: 1px solid #b9d7cf;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+    .button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 16px;
+      border-radius: 9px;
+      color: white;
+      background: #167a67;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .warning { color: #715200; }
+    footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #667085;
+      font-size: 14px;
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      main { width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Safa: Ezan Vakti Destek</h1>
+      <p class="meta">iOS sürümü 1.0.0 · Son güncelleme: 11 Temmuz 2026</p>
+      <p>Uygulama, Premium satın alma, reklam, konum, bildirim veya hesap
+        işlemleriyle ilgili yardım için bu sayfayı kullanabilirsiniz.</p>
+    </header>
+
+    <section class="contact">
+      <h2>Destek talebi oluştur</h2>
+      <p>Sorununuzu ve kullandığınız iOS sürümünü yazarak herkese açık destek
+        kaydı oluşturabilirsiniz.</p>
+      <a class="button" href="https://github.com/erenozgurr6-boop/vakit-privacy-policy/issues/new">Destek kaydı aç</a>
+      <p class="warning"><strong>Güvenlik:</strong> Apple ID, parola, ödeme
+        bilgisi, tam makbuz veya başka kişisel bilgileri herkese açık kayda
+        eklemeyin.</p>
+    </section>
+
+    <h2>Premium ürünleri görünmüyorsa</h2>
+    <ol>
+      <li>İnternet bağlantınızı ve App Store oturumunuzu kontrol edin.</li>
+      <li>Premium ekranını kapatıp yeniden açın.</li>
+      <li>Fiyatlar yüklenmeden satın alma düğmesinin etkinleşmesini beklemeyin.</li>
+      <li>Sorun sürerse cihaz modeli ve iOS sürümüyle destek kaydı açın.</li>
+    </ol>
+
+    <h2>Satın alımı geri yükleme</h2>
+    <p>Uygulamada sağ üstten <strong>Premium</strong> ekranını açın, aşağı
+      kaydırın ve <strong>Satın alımları geri yükle</strong> düğmesine dokunun.
+      Satın alma sırasında kullanılan aynı App Store hesabıyla oturum açılmış
+      olmalıdır.</p>
+
+    <h2>Reklamlar ve Premium</h2>
+    <p>Ücretsiz kullanımda banner reklam gösterilebilir. Aktif Premium Aylık,
+      Premium Yıllık veya Ömür Boyu hakkı doğrulandığında banner reklamlar
+      otomatik olarak kaldırılır ve Ezan/Zikirmatik widget erişimi açılır.</p>
+
+    <h2>Konum ve bildirim izinleri</h2>
+    <p>iOS <strong>Ayarlar &gt; Safa: Ezan Vakti</strong> yolundan konum,
+      bildirim ve takip izinlerini değiştirebilirsiniz. Konum izni vermeden
+      uygulama içinde şehir seçerek namaz vakitlerini kullanabilirsiniz.</p>
+
+    <h2>Hesabı silme</h2>
+    <p>İsteğe bağlı Apple/Google girişini kullandıysanız uygulamada
+      <strong>Ayarlar &gt; Hesabı sil</strong> yolunu izleyin. Güvenlik için
+      yakın zamanda yeniden giriş yapmanız istenebilir. Hesap silme, App Store
+      aboneliğini otomatik iptal etmez; abonelikler Apple hesabından yönetilir.</p>
+
+    <h2>Yasal bağlantılar</h2>
+    <p><a href="./">Gizlilik Politikası</a><br>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a></p>
+
+    <footer>Safa: Ezan Vakti · Destek</footer>
+  </main>
+</body>
+</html>

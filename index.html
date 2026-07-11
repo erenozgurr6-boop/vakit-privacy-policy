@@ -1,92 +1,453 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vakit Gizlilik Politikası</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Safa: Ezan Vakti Gizlilik Politikası</title>
   <style>
     :root {
-      color-scheme: light;
-      --green: #143d35;
+      --ink: #1f2933;
+      --green: #123f35;
+      --green-soft: #e7f2ef;
+      --gold: #8a6200;
+      --gold-soft: #fff7dc;
       --muted: #667085;
-      --gold: #b08a22;
-      --paper: #fffcf2;
+      --line: #dfe4e1;
+      --paper: #fffef9;
+      --page: #f4f6f5;
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
+      color: var(--ink);
+      background: var(--page);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #1f2933;
-      background: #f7f8fa;
-      line-height: 1.6;
+      font-size: 17px;
+      line-height: 1.65;
     }
     main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 32px 18px 56px;
+      width: min(900px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 42px clamp(20px, 5vw, 56px) 56px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(18, 63, 53, 0.08);
     }
-    header {
-      border-bottom: 1px solid #e4e7ec;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-    }
-    h1, h2 {
-      color: var(--green);
-      line-height: 1.2;
-    }
+    h1, h2, h3 { color: var(--green); line-height: 1.25; }
     h1 {
-      font-size: 32px;
       margin: 0 0 8px;
+      font-size: clamp(30px, 6vw, 44px);
+      letter-spacing: -0.025em;
     }
     h2 {
-      font-size: 20px;
-      margin-top: 28px;
+      margin: 38px 0 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 25px;
     }
-    p {
-      margin: 10px 0;
+    h3 { margin: 26px 0 8px; font-size: 20px; }
+    p, ul { margin: 10px 0; }
+    ul { padding-left: 24px; }
+    li + li { margin-top: 5px; }
+    a { color: #087e6a; text-underline-offset: 3px; }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #edf2f0;
+      overflow-wrap: anywhere;
     }
-    .date {
+    .meta { margin: 0 0 22px; color: var(--muted); font-weight: 650; }
+    .summary {
+      margin: 22px 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+    .table-wrap { margin: 16px 0; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td {
+      padding: 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--green); background: #eef4f2; }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
       color: var(--muted);
-      font-weight: 600;
+      font-size: 14px;
     }
-    .note {
-      background: var(--paper);
-      border: 1px solid #eadba5;
-      border-radius: 8px;
-      padding: 14px 16px;
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      main {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Vakit Gizlilik Politikası</h1>
-      <p class="date">Son güncelleme: 28 Haziran 2026</p>
-      <p>Vakit; namaz vakitleri, kıble yönü, zikirmatik, namaz takibi, bildirimler ve yakındaki cami arama özellikleri sunar.</p>
+      <h1>Safa: Ezan Vakti Gizlilik Politikası</h1>
+      <p class="meta">Son güncelleme: 11 Temmuz 2026 · iOS 1.0.0 (9)</p>
     </header>
 
-    <h2>Toplanan ve Kullanılan Veriler</h2>
-    <p><strong>Konum:</strong> Kullanıcı izin verirse cihaz konumu namaz vakitlerini hesaplamak, kıble yönünü belirlemek ve yakındaki camileri göstermek için kullanılır. Konum izni isteğe bağlıdır; kullanıcı şehir seçerek uygulamayı konum izni vermeden de kullanabilir.</p>
-    <p><strong>Namaz takibi ve ayarlar:</strong> Günlük namaz takibi, seçili şehir, bildirim tercihleri, zikirmatik sayacı ve uygulama ayarları cihazda yerel olarak saklanır.</p>
-    <p><strong>Bildirimler:</strong> Kullanıcı izin verirse uygulama namaz vakti hatırlatmaları gönderir. Bildirim tercihi cihazda saklanır.</p>
+    <p>Safa: Ezan Vakti; namaz vakitleri, kıble yönü, namaz ve zikir takibi,
+      Kur'an ve hadis içeriği, yerel bildirimler, widgetlar, isteğe bağlı hesap
+      girişi, Premium satın alma ve yakındaki dini lokasyonları gösterme
+      özellikleri sunar.</p>
 
-    <h2>Üçüncü Taraf Kaynaklar</h2>
-    <p>Yakındaki cami araması OpenStreetMap ve Overpass verilerinden yararlanabilir. Bu özellik kullanıldığında sorgu koordinatları ilgili açık harita/veri servislerine iletilebilir.</p>
-    <p>Bildirim sesleri Wikimedia Commons üzerindeki "Adhan, Great Mosque of Mecca - Jan 21, 2013.webm" kaydından düzenlenmiştir. Atıf: Seyfula Islam. Lisans: Creative Commons Attribution 3.0.</p>
+    <p>Safa bağımsız bir uygulamadır; Quran Foundation, Quran.com veya Diyanet'in
+      resmi uygulaması değildir. Kur'an içeriği ve araması için Quran Foundation
+      ekosistemindeki Quran.com servislerinden yararlanır.</p>
 
-    <h2>Reklam ve Takip</h2>
-    <p>Bu sürümde reklam SDK'sı, kullanıcı takibi veya üçüncü taraf reklam amaçlı analiz bulunmaz.</p>
+    <p class="summary"><strong>Kısa özet:</strong> Ücretsiz kullanımda Google
+      Mobile Ads aracılığıyla banner reklamlar gösterilebilir. Aktif Premium
+      hakkı doğrulandığında uygulama reklam isteği oluşturmaz, yüklü bannerı
+      kapatır ve reklam göstermez. Reklam istekleri bu sürümde
+      kişiselleştirilmemiş ve kısıtlı veri işleme ayarlarıyla gönderilir. Kişisel
+      verileri satmayız.</p>
 
-    <h2>Veri Saklama</h2>
-    <p>Namaz takibi, zikirmatik ve ayarlar cihazda saklanır. Kullanıcı uygulamayı silerse veya uygulama verilerini temizlerse bu yerel veriler de silinir.</p>
+    <h2>1. Veri sorumlusu ve iletişim</h2>
+    <p>Bu politika bakımından veri sorumlusu, App Store'da satıcı/geliştirici
+      olarak gösterilen Safa: Ezan Vakti geliştiricisidir.</p>
+    <p>Gizlilik, erişim, düzeltme, itiraz, silme veya teknik destek talepleri
+      için <a href="./support.html">Safa Destek sayfasını</a> kullanabilirsiniz.
+      Herkese açık destek kaydına Apple ID, parola, ödeme bilgisi, tam makbuz
+      veya başka kişisel bilgi eklemeyin.</p>
 
-    <h2>İzinler</h2>
-    <p>Konum izni; namaz vakti, kıble ve yakındaki cami özellikleri için kullanılır.</p>
-    <p>Bildirim izni; namaz vakti hatırlatmaları için kullanılır.</p>
+    <h2>2. İşlediğimiz veriler ve amaçları</h2>
 
-    <h2>İletişim</h2>
-    <p>Gizlilik talepleri için App Store geliştirici iletişim adresi kullanılabilir.</p>
+    <h3>2.1 Google Mobile Ads banner reklamları</h3>
+    <p>Ücretsiz kullanıcılar uygulamanın alt bölümünde Google Mobile
+      Ads/AdMob tarafından sağlanan banner reklamları görebilir. Bu sürüm
+      interstitial, geçiş, ödüllü veya açılış reklamı kullanmaz.</p>
+    <p>Uygulama bir reklam isteği göndermeden önce Google'ın User Messaging
+      Platform (UMP) aracıyla güncel onay durumunu kontrol eder. Mevzuat veya
+      kullanıcının bölgesi gerektiriyorsa UMP onay formu gösterilir. Google
+      SDK'sı reklam isteğine izin verildiğini bildirmedikçe banner reklam talep
+      edilmez. UMP gizlilik seçeneklerini gerekli gördüğü bölgelerde kullanıcı,
+      uygulamadaki <strong>Ayarlar &gt; Reklam gizlilik tercihleri</strong>
+      yoluyla seçimlerini yeniden açabilir ve değiştirebilir.</p>
+    <p>Bu uygulama, UMP sonucu reklam isteğine izin verse bile banner
+      isteklerini <code>nonPersonalizedAds</code> ve kısıtlı veri işleme
+      (<code>rdp</code>) ayarlarıyla gönderir. Dolayısıyla uygulama
+      kişiselleştirilmiş reklam talep etmez. Kişiselleştirilmemiş reklamlar;
+      uygulamanın bağlamı, yaklaşık/genel konum, zaman veya temel cihaz bilgisi
+      gibi sınırlı bağlamsal sinyallere dayanabilir. Google; reklam sunumu,
+      frekans sınırlama, toplu ölçüm, güvenlik ve geçersiz trafik/dolandırıcılık
+      önleme için bazı teknik verileri yine de işleyebilir.</p>
+    <p>Google Mobile Ads ve UMP SDK'ları, cihaz/işletim sistemi ve bölge
+      ayarlarına, Google yapılandırmasına ve verilen gizlilik seçimlerine bağlı
+      olarak aşağıdaki veri kategorilerinden bazılarını işleyebilir:</p>
+    <ul>
+      <li>IP adresi ve IP adresinden türetilebilen yaklaşık konum;</li>
+      <li>cihaz modeli, işletim sistemi, dil, saat dilimi, ekran ve uygulama sürümü;</li>
+      <li>uygulama örneği veya cihaz/reklam tanımlayıcıları gibi tanımlayıcılar
+        (platform tarafından kullanılabilir kılındığı ölçüde);</li>
+      <li>reklam gösterimi, görüntülenme, tıklama ve reklamla etkileşim verileri;</li>
+      <li>onay durumu ve gizlilik seçenekleri;</li>
+      <li>çökme kayıtları, performans verileri ve diğer tanılama bilgileri;</li>
+      <li>reklam isteği zamanı, reklam birimi ve geçersiz trafik önleme sinyalleri.</li>
+    </ul>
+    <p>Bu kategorilerin tamamı her kullanıcı için mutlaka toplanmaz. Safa
+      geliştiricisi Google'a reklam isteği içinde kullanıcının Safa hesap
+      UID'sini, adını, e-posta adresini, kesin konumunu, namaz/zikir kayıtlarını
+      veya Kur'an kullanım geçmişini bilerek eklemez. iOS'ta varsa UMP'nin IDFA
+      açıklama mesajı gösterildikten sonra Apple'ın AppTrackingTransparency
+      (ATT) izni doğrudan istenir. Kullanıcı bu izni reddederse Google Mobile Ads reklam
+      isteğinde IDFA göndermez; uygulama çalışmaya devam eder ve yalnız UMP'nin
+      izin verdiği kişiselleştirilmemiş/kısıtlı reklam isteği gönderilebilir.
+      Kullanıcı izin verirse cihaz reklam tanımlayıcısı reklam sunumu ve ölçümü
+      için Google tarafından kullanılabilir. Reklam istekleri yine Safa
+      tarafından kişiselleştirilmiş reklam amacıyla yapılandırılmaz.</p>
+    <p>Ayrıntılar için
+      <a href="https://policies.google.com/privacy">Google Privacy Policy</a>,
+      <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps</a>,
+      <a href="https://policies.google.com/technologies/ads">Google Advertising</a> ve
+      <a href="https://developers.google.com/admob/ios/privacy">Google Mobile Ads iOS privacy</a>
+      sayfalarına bakabilirsiniz.</p>
 
-    <p class="note">Bu sayfa Vakit 1.0.0+2 App Store hazırlığı için hazırlanmıştır.</p>
+    <h3>2.2 Premium satın alma ve reklamların kaldırılması</h3>
+    <p>Premium Aylık, Premium Yıllık veya Ömür Boyu ürünlerinden biri App Store
+      üzerinden etkinleştirildiğinde Safa'nın Premium hakkı açılır; reklam
+      bannerları kapanır ve Premium widget erişimi açılır. Aktif Premium durumu
+      uygulamaya ulaştığında yeni Google Mobile Ads isteği gönderilmez ve varsa
+      mevcut banner nesnesi kaldırılır. Satın alım geri yüklendiğinde aynı kural
+      uygulanır.</p>
+    <p>Ödemeler Apple App Store tarafından işlenir. Safa geliştiricisi tam kart
+      numarası, banka hesabı veya App Store parolanızı almaz. Satın alma ve
+      Premium erişim yönetimi için RevenueCat kullanılır. Apple ve/veya
+      RevenueCat aşağıdaki verileri işleyebilir:</p>
+    <ul>
+      <li>satın alınan ürün kimliği;</li>
+      <li>App Store makbuzu ile işlem/satın alma bilgileri;</li>
+      <li>abonelik, yenileme, sona erme, iptal, iade ve entitlement durumu;</li>
+      <li>RevenueCat tarafından üretilen rastgele/anonim App User ID;</li>
+      <li>cihaz, işletim sistemi, uygulama sürümü, ülke/para birimi ve olay
+        zamanı gibi hizmetin çalışması için gereken teknik bilgiler.</li>
+    </ul>
+    <p>Bu veriler satın almayı doğrulamak, Premium hakkını açmak, reklamları
+      kapatmak, widget erişimini yönetmek, satın alımları geri yüklemek,
+      dolandırıcılığı önlemek, sorun gidermek ve satın alma hizmetine ilişkin
+      operasyonel analizler üretmek için kullanılır. Bu sürümde Firebase UID,
+      ad veya e-posta RevenueCat müşteri kaydına bilerek bağlanmaz; RevenueCat
+      anonim App User ID ile çalışır.</p>
+    <p>Ayrıntılar için
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> ve
+      <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>
+      sayfalarına bakabilirsiniz. Abonelik yönetimi Apple hesabının App Store
+      abonelikler bölümünden yapılır.</p>
+
+    <h3>2.3 İsteğe bağlı Apple veya Google ile giriş</h3>
+    <p>Uygulamanın temel özellikleri hesap oluşturmadan kullanılabilir.
+      Kullanıcı isteğe bağlı olarak Apple veya Google ile giriş yaparsa
+      Firebase Authentication aracılığıyla ad/görünen ad, e-posta adresi
+      (Apple'ın gizli e-posta yönlendirme adresi dahil olabilir), oturum
+      sağlayıcısı, Firebase UID ve güvenlik için gerekli IP adresi/user-agent
+      gibi teknik bağlantı verileri işlenebilir.</p>
+    <p>Bu bilgiler yalnız oturum açmak, hesap durumunu göstermek, oturum
+      sürekliliğini ve güvenliğini sağlamak ve kullanıcının bağlı hesabını
+      silebilmesine imkân vermek için kullanılır. Uygulama Apple veya Google
+      parolasını almaz veya saklamaz. Ayrıntılar için
+      <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a>,
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> ve
+      <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+      sayfalarına bakabilirsiniz.</p>
+
+    <h3>2.4 Konum, kıble ve haritalar</h3>
+    <p>Kullanıcı izin verirse kesin veya yaklaşık cihaz konumu; seçili konuma
+      göre namaz vakitlerini hesaplamak, kıble yönünü göstermek, yakındaki cami,
+      mescit, türbe ve diğer dini lokasyonları bulmak ve harita görünümünü
+      ilgili bölgeye taşımak için kullanılır.</p>
+    <p>Konum izni isteğe bağlıdır. Kullanıcı bir şehir/konum seçerek uygulamayı
+      cihaz konum izni vermeden de kullanabilir. Seçili şehir, koordinat ve
+      hesaplama tercihleri cihazda yerel olarak saklanabilir.</p>
+    <p>Namaz vakti ve kıble hesaplarının önemli bölümü cihazda yapılır. Yakındaki
+      lokasyon özelliğinde arama merkezi veya alanı koordinatları Apple
+      Maps/MapKit ya da OpenStreetMap tabanlı Overpass servislerine iletilebilir.
+      OpenStreetMap harita karoları istendiğinde karo koordinatları, IP adresi,
+      cihaz/uygulama türü ve istek zamanı gibi standart ağ verileri ilgili
+      sunucu tarafından işlenebilir. Bu isteklere Safa hesap UID'si, ad veya
+      e-posta bilerek eklenmez.</p>
+    <p>Yol tarifi seçildiğinde kullanıcının tercih ettiği harita uygulaması
+      açılabilir ve bundan sonraki işleme ilgili sağlayıcının politikasına
+      tabidir. Ayrıntılar için
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> ve
+      <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a>
+      sayfalarına bakabilirsiniz.</p>
+
+    <h3>2.5 Quran Foundation / Quran.com ve sınırlı Sunnah.com içeriği</h3>
+    <p>Kur'an bölümleri, ayetler ve çeviri içeriği Quran Foundation (QF)
+      ekosistemindeki <code>api.quran.com</code>/Quran.com servisinden alınabilir.
+      Kullanıcı
+      Kur'an bölümünde arama yaptığında yazdığı arama ifadesi sonuçların
+      getirilebilmesi için Quran.com'a gönderilir. Arama ifadesi, istenen
+      sure/ayet/çeviri kimlikleri, IP adresi, cihaz/uygulama türü, istek zamanı
+      ve hata kayıtları gibi standart ağ verileri bu servis tarafından
+      işlenebilir. Safa hesap UID'si, ad, e-posta, kesin konum veya namaz/zikir
+      kayıtları Quran.com isteğine bilerek eklenmez.</p>
+    <p>Uygulama QF kullanıcı hesabı, OAuth profili, yer imi, not, okuma geçmişi
+      veya QuranReflect kullanıcı içeriği almaz. Quran.com'dan alınan içerik ve
+      arama verileri reklam profili oluşturmak, satmak, veri madenciliği yapmak
+      veya yapay zekâ modeli eğitmek için kullanılmaz. Kur'an metni/çevirisi
+      uygulama tarafından yeniden çevrilmez veya anlamını değiştirecek biçimde
+      düzenlenmez.</p>
+    <p>Quran Foundation kaynaklı bölüm, ayet ve çeviri önbelleği cihazda en fazla
+      7 gün tutulur; 7 günden eski kayıtlar çevrimdışı kaynak olarak kullanılmaz
+      ve içerik yeniden istenir. Hadis bölümü Sunnah.com'un tamamını veya toplu
+      bir kopyasını sunmaz. Uygulamayla birlikte yalnız sınırlı ve seçilmiş
+      münferit hadisler gelir; her hadiste eser/numara bilgisi ve doğrudan
+      Sunnah.com kaynak bağlantısı bulunur. Safa, Sunnah.com'dan toplu veri
+      çekmez. Kullanıcı kaynak bağlantısını açarsa standart ağ verileri
+      Sunnah.com tarafından kendi politikasına göre işlenebilir.</p>
+    <p>Ayrıntılar için
+      <a href="https://quran.com/privacy">Quran.com Privacy Policy</a> ve
+      <a href="https://api-docs.quran.foundation/legal/developer-terms/">Quran Foundation Developer Terms</a>
+      ile <a href="https://sunnah.com/about">Sunnah.com About</a> sayfalarına
+      bakabilirsiniz.</p>
+
+    <h3>2.6 Cihazda yerel saklama</h3>
+    <p>Aşağıdaki bilgiler cihazda ve gerektiğinde uygulamanın widget paylaşım
+      alanında yerel olarak saklanabilir:</p>
+    <ul>
+      <li>seçili şehir/koordinat, saat dilimi ve namaz vakti hesaplama yöntemi;</li>
+      <li>günlük namaz tamamlama kayıtları;</li>
+      <li>seçili zikir, sayaç ve toplamlar;</li>
+      <li>favori dini lokasyonlar ve kısa süreli yakın yer önbelleği;</li>
+      <li>uygulama modu, bildirim, ses, reklam gizlilik seçimi ve arayüz tercihleri;</li>
+      <li>sıradaki namaz ve widgetların göstereceği sınırlı uygulama verisi;</li>
+      <li>en fazla 7 günlük Kur'an içeriği önbelleği;</li>
+      <li>Premium durumunun ve seçili ürünün yerel önbelleği.</li>
+    </ul>
+    <p>Namaz/zikir kayıtları reklam hedefleme amacıyla kullanılmaz ve Safa
+      geliştiricisinin kendi sunucusuna gönderilmez. Uygulama ve verileri
+      cihazdan silindiğinde bu yerel kayıtlar da silinir; işletim sistemi
+      yedekleri ve ilgili SDK'ların kendi saklama alanları ayrıca uygulanabilir.</p>
+    <p>Namaz, zikir ve Kur'an kullanımı dini inançla ilişkilendirilebilecek hassas
+      nitelikte olabilir. Bu kayıtlar yalnız kullanıcının ilgili özelliği bilinçli
+      olarak kullanmasıyla cihazda oluşur; Safa geliştiricisinin sunucusuna veya
+      Quran Foundation'a gönderilmez ve reklam hedeflemede kullanılmaz.</p>
+
+    <h3>2.7 Bildirimler</h3>
+    <p>Kullanıcı izin verirse uygulama namaz vakti ve günlük hadis
+      hatırlatmalarını cihazda yerel olarak planlar. Bildirim tercihi, saat, ses
+      ve gerekli planlama bilgileri cihazda tutulur. Safa geliştiricisinin
+      sunucusundan reklam bildirimi göndermek için push token toplanmaz.</p>
+
+    <h2>3. Verilerin kullanım amaçları ve paylaşım</h2>
+    <p>Veriler yalnız ilgili işlevi sunmak, kullanıcının seçimlerini uygulamak,
+      güvenlik ve dolandırıcılık önleme sağlamak, yasal yükümlülükleri yerine
+      getirmek ve hizmet sorunlarını gidermek için gerekli olduğu ölçüde
+      işlenir.</p>
+    <div class="table-wrap" role="region" aria-label="Hizmet sağlayıcıları" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Sağlayıcı</th><th>Amaç</th><th>İşlenebilecek veri</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Mobile Ads / UMP</td>
+            <td>Ücretsiz kullanıcıya banner reklam, gizlilik/onay yönetimi,
+              ölçüm, güvenlik ve geçersiz trafik önleme</td>
+            <td>IP ve yaklaşık konum, cihaz/uygulama ve olası tanımlayıcılar,
+              reklam etkileşimi, onay durumu, tanılama verileri</td>
+          </tr>
+          <tr>
+            <td>Apple App Store / RevenueCat</td>
+            <td>Satın alma, abonelik, Premium hakkı ve geri yükleme</td>
+            <td>Ürün/işlem/makbuz bilgisi, abonelik durumu, anonim müşteri ve
+              teknik cihaz bilgisi</td>
+          </tr>
+          <tr>
+            <td>Firebase Authentication</td>
+            <td>İsteğe bağlı giriş ve hesap yönetimi</td>
+            <td>Ad, e-posta, sağlayıcı, Firebase UID ve güvenlik amaçlı teknik
+              ağ verileri</td>
+          </tr>
+          <tr>
+            <td>Apple / Google</td>
+            <td>İsteğe bağlı kimlik doğrulama</td>
+            <td>Kullanıcının sağlayıcıda izin verdiği profil ve oturum verileri</td>
+          </tr>
+          <tr>
+            <td>Apple Maps / OpenStreetMap / Overpass</td>
+            <td>Harita ve yakındaki dini lokasyon araması</td>
+            <td>Arama koordinatları veya alanı ve standart ağ verileri</td>
+          </tr>
+          <tr>
+            <td>Quran.com</td>
+            <td>Kur'an içeriğini getirme</td>
+            <td>İstenen içerik kimlikleri ve standart ağ verileri</td>
+          </tr>
+          <tr>
+            <td>Sunnah.com</td>
+            <td>Kullanıcı doğrudan hadis kaynak bağlantısını açarsa kaynak sayfasını gösterme</td>
+            <td>İstenen kaynak bağlantısı ve standart ağ verileri</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Premium kullanıcıların Premium hakkı doğrulandıktan sonra Google Mobile
+      Ads banner isteği oluşturulmaz. RevenueCat satın alma verilerinin
+      işlenmesi, reklam takibi değil Premium hakkının doğrulanması ve
+      sürdürülmesi içindir.</p>
+    <p>Sağlayıcılar verileri kendi hizmet koşulları ve gizlilik politikaları
+      uyarınca farklı ülkelerde işleyebilir. Kişisel verileri satmayız. Yasal
+      zorunluluk, güvenlik veya hakların korunması gerektiğinde yetkili
+      mercilerle sınırlı veri paylaşımı yapılabilir.</p>
+
+    <h2>4. Saklama süreleri</h2>
+    <ul>
+      <li><strong>Yerel uygulama verisi:</strong> Kullanıcı değiştirene,
+        önbellek yenilenene veya uygulama/veriler cihazdan silinene kadar.</li>
+      <li><strong>Quran Foundation içerik önbelleği:</strong> En fazla 7 gün;
+        daha eski kayıtlar çevrimdışı kaynak olarak kullanılmaz ve yeniden
+        istenir.</li>
+      <li><strong>Reklam ve UMP verileri:</strong> Onay seçimi cihazda ve Google
+        SDK altyapısında tercihi uygulamak için saklanabilir. Reklam isteği,
+        etkileşim, güvenlik ve tanılama verilerinin saklama süresi Google'ın
+        politikasına ve yasal yükümlülüklerine tabidir.</li>
+      <li><strong>Firebase hesabı:</strong> Kullanıcı hesabı silene veya silme
+        talebi işlenene kadar; güvenlik ve yasal kayıtlar sağlayıcının
+        politikasına göre daha uzun tutulabilir.</li>
+      <li><strong>Satın alma verisi:</strong> Apple ve RevenueCat tarafından
+        doğrulama, geri yükleme, iade, dolandırıcılık önleme, vergi ve yasal
+        yükümlülükler için kendi politikalarındaki sürelerle saklanabilir.</li>
+      <li><strong>Harita ve Quran.com ağ kayıtları:</strong> İlgili sağlayıcının
+        politikasına ve yasal yükümlülüklerine göre saklanır.</li>
+    </ul>
+    <p>Amacı kalmayan ve saklanması hukuken veya teknik olarak gerekmeyen,
+      geliştirici kontrolündeki kişisel veriler silinir ya da kimlikle
+      ilişkilendirilemeyecek hale getirilir.</p>
+
+    <h2>5. Tercihler, izinler ve veri silme</h2>
+    <p>Kullanıcı:</p>
+    <ul>
+      <li>iOS Ayarları'ndan konum, bildirim ve uygulamalar arası takip izinlerini
+        değiştirebilir;</li>
+      <li>gerekli bölgelerde <strong>Ayarlar &gt; Reklam gizlilik tercihleri</strong>
+        ile UMP seçeneklerini yeniden açabilir;</li>
+      <li>Premium satın alarak veya mevcut satın alımını geri yükleyerek
+        uygulama içi banner reklamlarını kaldırabilir;</li>
+      <li>App Store hesap ayarlarından aboneliğini yönetebilir veya iptal edebilir;</li>
+      <li>paywall'daki <strong>Satın alımları geri yükle</strong> ile Premium
+        hakkını yeniden eşitleyebilir;</li>
+      <li>uygulamadaki hesap alanından çıkış yapabilir veya bağlı Firebase
+        hesabını silebilir; güvenlik için yakın zamanda yeniden giriş istenebilir;</li>
+      <li>yerel verileri kaldırmak için uygulamayı ve uygulama verilerini
+        cihazdan silebilir;</li>
+      <li>Bölüm 1'deki iletişim kanalından erişim, düzeltme, silme veya itiraz
+        talebi gönderebilir.</li>
+    </ul>
+    <p>Hesap silme Apple/Google hesabını, App Store satın alma geçmişini veya
+      aktif aboneliği otomatik olarak silmez ya da iptal etmez. Ödeme
+      anlaşmazlıkları, iade/dolandırıcılık önleme ve yasal yükümlülükler için
+      gereken sınırlı işlem verileri silme talebinden sonra da ilgili
+      sağlayıcılarca tutulabilir.</p>
+    <p>Apple ile bağlı bir Safa hesabı silinirken uygulama yeniden Apple
+      doğrulaması ister ve Sign in with Apple yetkisini iptal etmeyi dener.
+      Otomatik iptal teknik olarak tamamlanamazsa Firebase hesabı yine silinir
+      ve kullanıcıya Apple Hesabı ayarlarındaki <strong>Apple ile
+      Giriş</strong> bölümünden Safa erişimini kaldırması bildirilir.</p>
+    <p>Google'ın reklam gizliliği kontrolleri ve veri işleme uygulamaları
+      hakkında <a href="https://myadcenter.google.com/">Google My Ad Center</a>
+      ve <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+      sayfalarına bakabilirsiniz.</p>
+
+    <h2>6. Güvenlik</h2>
+    <p>Veri aktarımında HTTPS/TLS gibi platformun sağladığı güvenli bağlantılar
+      kullanılır. Erişim, uygulama işlevi için gereken hizmetlerle
+      sınırlandırılır. Hiçbir elektronik aktarım veya saklama yönteminin mutlak
+      güvenlik sağladığı garanti edilemez.</p>
+
+    <h2>7. Çocukların gizliliği</h2>
+    <p>Uygulama özellikle çocuklardan kişisel veri toplamayı hedeflemez ve hesap
+      girişi zorunlu değildir. Google Mobile Ads istekleri için genel kitleye
+      uygun en yüksek reklam içerik derecesi (<code>G</code>) yapılandırılmıştır;
+      bu ayar uygulamanın çocuklara yönelik olduğu anlamına gelmez. Bir ebeveyn
+      veya vasi, çocuğa ait bir hesabın yanlışlıkla oluşturulduğunu düşünüyorsa
+      Bölüm 1'deki iletişim kanalından silme talebinde bulunabilir. App Store yaş
+      derecelendirmesi, erişilebilen tüm içerik ve özelliklere göre ayrıca
+      belirlenir.</p>
+
+    <h2>8. Politika değişiklikleri</h2>
+    <p>Reklam veya diğer veri işleme uygulamaları değişirse bu politika,
+      uygulama içi izin/tercih akışları ve App Store gizlilik beyanları özellik
+      yayımlanmadan önce güncellenir. Önemli değişiklikler uygun olduğunda
+      uygulama içinde veya App Store metadata'sında duyurulur.</p>
+
+    <footer>
+      Safa: Ezan Vakti · Gizlilik Politikası · Son güncelleme: 11 Temmuz 2026
+    </footer>
   </main>
 </body>
 </html>
